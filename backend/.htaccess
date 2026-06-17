@@ -1,0 +1,25 @@
+RewriteEngine On
+
+# Route /backend/api/* through index.php when needed
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ index.php?route=$1 [QSA,L]
+
+# CORS (also set in PHP applyApiHeaders)
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# Hide sensitive files
+<FilesMatch "^(\.env|env\.override\.php)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+</FilesMatch>
+
+# PHP production defaults (if allowed by host)
+<IfModule mod_php.c>
+    php_flag display_errors Off
+    php_value error_reporting 22527
+</IfModule>

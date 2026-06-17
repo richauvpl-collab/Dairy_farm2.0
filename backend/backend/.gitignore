@@ -1,0 +1,3 @@
+config/env.override.php
+.env
+*.log
